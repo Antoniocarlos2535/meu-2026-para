@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu 2026 no Pará</title>
+<meta property="og:title" content="Meu 2026 no Pará">
+<meta property="og:description" content="Responde em 1 minuto e leva seu cartão.">
+<style>
+:root{--bg:#140A33;--aqua:#4FE3D6;--pink:#FF4F8B;--yel:#FFD23F;--org:#FF8A3D;--grn:#3DDC97;--txt:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#2a1060 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:480px;padding:28px 20px 48px}
+h1{font-size:38px;line-height:1.1;margin:12px 0}
+h1 span{background:linear-gradient(90deg,var(--yel),var(--org),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:26px;line-height:1.2;margin:8px 0 20px}
+p{color:#d9d2f0;line-height:1.5}
+.tag{color:var(--yel);letter-spacing:.15em;font-size:13px;font-weight:700}
+.dots{display:flex;gap:8px;margin:6px 0 0}
+.dots i{width:14px;height:14px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:var(--pink)}.dots i:nth-child(2){background:var(--yel)}.dots i:nth-child(3){background:var(--grn)}.dots i:nth-child(4){background:var(--org)}.dots i:nth-child(5){background:var(--aqua)}
+.bar{height:8px;background:#2a1a5c;border-radius:4px;margin:8px 0 24px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yel),var(--grn),var(--aqua));border-radius:4px;transition:width .3s}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;margin:10px 0;border-radius:14px;border:3px solid;background:#1f1247;color:var(--txt);font-size:18px;font-weight:600}
+.opt:nth-child(1){border-color:var(--pink)}
+.opt:nth-child(2){border-color:var(--yel)}
+.opt:nth-child(3){border-color:var(--grn)}
+.opt:nth-child(4){border-color:var(--aqua)}
+.opt:active,.opt:hover{background:#2f1c6b}
+.main{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--pink),var(--org),var(--yel));color:#2a0a1f;font-weight:800;font-size:18px;margin:12px 0}
+.sec{display:block;width:100%;padding:14px;border:3px solid var(--aqua);border-radius:14px;background:transparent;color:var(--aqua);font-weight:700;font-size:16px;margin:10px 0}
+canvas#cv{width:100%;border-radius:16px;margin:12px 0;background:#140A33}
+.hide{display:none}
+small{color:#a99ccf}
+
+/* 2027 em destaque na tela */
+.big27{text-align:center;font-size:96px;font-weight:900;line-height:1;margin:10px 0 4px;
+  background:linear-gradient(90deg,#FFD23F,#FF8A3D,#FF4F8B,#B38CFF,#4FE3D6,#FFD23F);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,210,63,.55));
+  animation:shine 3s linear infinite,throb 1.4s ease-in-out infinite}
+@keyframes shine{from{background-position:0% 0}to{background-position:200% 0}}
+@keyframes throb{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* presente */
+#gift{min-height:75vh;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#gift:not(.hide){display:flex}
+.box{background:none;border:0;font-size:150px;line-height:1;padding:0;filter:drop-shadow(0 0 28px rgba(255,210,63,.65));animation:beat 1.1s ease-in-out infinite}
+.box.pop{animation:pop .55s ease-in forwards}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1.03)}45%{transform:scale(1.16)}70%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1.1);opacity:1}40%{transform:scale(1.7) rotate(-8deg);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.hint{font-size:22px;font-weight:700;margin-top:18px;color:var(--yel)}
+#fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.big27,.box{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <section id="intro">
+    <div class="tag">ADEUS 2026 · OLÁ 2027</div>
+    <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>Meu 2026<br>no <span>Pará</span></h1>
+    <p>Responde 6 perguntinhas rápidas e leva seu cartão pra postar. Não precisa digitar nada nem mandar foto.</p>
+    <button class="main" onclick="start()">Começar 🎉</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="tag" id="count"></div>
+    <div class="bar"><i id="prog"></i></div>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+  </section>
+
+  <section id="gift" class="hide">
+    <button class="box" id="box" onclick="openGift()" aria-label="Abrir presente">🎁</button>
+    <div class="hint">Toque pra abrir seu 2026</div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="tag">SEU CARTÃO ESTÁ PRONTO 🎊</div>
+    <div class="big27">2027</div>
+    <canvas id="cv" width="1080" height="1920"></canvas>
+    <button class="main" onclick="share()">Compartilhar</button>
+    <button class="sec" onclick="download()">Baixar imagem</button>
+    <button class="sec" onclick="wa()">Mandar no WhatsApp</button>
+    <p>Marca 3 amigos pra fazerem o deles!</p>
+    <button class="sec" onclick="start()">Refazer</button>
+    <small>Suas respostas ficam só no seu aparelho. Nada é enviado nem guardado.</small>
+  </section>
+</main>
+
+<script>
+const Q=[
+ {k:"palavra",t:"Meu 2026 em uma palavra",o:["Corrido","Leve","Pesado","Virada"]},
+ {k:"marcou",t:"O que mais me marcou",o:["Trabalho","Família","Fé","Saúde"]},
+ {k:"sabor",t:"Meu sabor do ano",o:["Açaí","Tucumã","Peixe na brasa","Cupuaçu"]},
+ {k:"cenario",t:"Meu cenário",o:["Rio","Orla","Roça","Cidade"]},
+ {k:"deixo",t:"O que eu deixo em 2026",o:["Preocupação","Dívida","Preguiça","Medo"]},
+ {k:"quero",t:"Em 2027 eu quero",o:["Paz","Dinheiro","Viagem","Saúde"]}
+];
+const CONF=["#FF4F8B","#FFD23F","#FF8A3D","#3DDC97","#4FE3D6","#B38CFF"];
+let i=0,A={},opened=false,autoT=0,timers=[];
+const $=id=>document.getElementById(id);
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t)};
+function clearAll(){clearTimeout(autoT);timers.forEach(clearTimeout);timers=[]}
+function show(id){["intro","quiz","gift","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function start(){clearAll();i=0;A={};opened=false;$("box").classList.remove("pop");show("quiz");render()}
+function render(){
+  const q=Q[i];
+  $("count").textContent="PERGUNTA "+(i+1)+" DE "+Q.length;
+  $("prog").style.width=((i)/Q.length*100)+"%";
+  $("q").textContent=q.t;
+  $("opts").innerHTML="";
+  q.o.forEach(v=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=v;
+    b.onclick=()=>{A[q.k]=v;i++;i<Q.length?render():finish()};
+    $("opts").appendChild(b);
+  });
+}
+function finish(){
+  draw();
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){show("result");return}
+  opened=false;$("box").classList.remove("pop");
+  show("gift");
+  autoT=setTimeout(openGift,3500);
+}
+
+/* fogos */
+const fx=$("fx"),fc=fx.getContext("2d");let P=[],raf=0;
+function fit(){const d=window.devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",fit);fit();
+function burst(cx,cy){
+  const col=CONF[Math.random()*CONF.length|0],n=70;
+  for(let k=0;k<n;k++){
+    const a=Math.PI*2*k/n+Math.random()*.2,s=2+Math.random()*4.5;
+    P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:Math.random()<.3?CONF[Math.random()*CONF.length|0]:col});
+  }
+  if(!raf)raf=requestAnimationFrame(loop);
+}
+function loop(){
+  fc.clearRect(0,0,innerWidth,innerHeight);
+  P=P.filter(p=>p.l>0);
+  P.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.014;
+    fc.globalAlpha=Math.max(p.l,0);fc.fillStyle=p.c;
+    fc.beginPath();fc.arc(p.x,p.y,3,0,6.28);fc.fill();
+  });
+  fc.globalAlpha=1;
+  raf=P.length?requestAnimationFrame(loop):0;
+}
+function openGift(){
+  if(opened)return;opened=true;clearTimeout(autoT);
+  const b=$("box"),r=b.getBoundingClientRect();
+  b.classList.add("pop");
+  burst(r.left+r.width/2,r.top+r.height/2);
+  for(let n=1;n<=7;n++){
+    later(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.5)),n*280);
+  }
+  later(()=>show("result"),1900);
+  later(()=>burst(innerWidth/2,innerHeight*.35),2300);
+}
+
+/* cartão */
+function star(x,cx,cy,r,color){
+  x.fillStyle=color;x.beginPath();
+  for(let k=0;k<8;k++){
+    const a=Math.PI/4*k-Math.PI/2,rr=k%2===0?r:r*.25;
+    const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;
+    k===0?x.moveTo(px,py):x.lineTo(px,py);
+  }
+  x.closePath();x.fill();
+}
+function draw(){
+  const c=$("cv"),x=c.getContext("2d"),W=1080,H=1920;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2a1060");g.addColorStop(0.55,"#140A33");g.addColorStop(1,"#0B3A52");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let n=0;n<6;n++){
+    x.beginPath();x.strokeStyle="rgba(79,227,214,"+(0.10+n*0.03)+")";x.lineWidth=5;
+    for(let px=0;px<=W;px+=10){
+      const py=1500+n*70+Math.sin(px/90+n)*28;
+      px===0?x.moveTo(px,py):x.lineTo(px,py);
+    }
+    x.stroke();
+  }
+  for(let n=0;n<170;n++){
+    const left=Math.random()<.5;
+    const px=left?Math.random()*150:W-Math.random()*150;
+    const py=Math.random()*H;
+    x.save();x.translate(px,py);x.rotate(Math.random()*6.28);
+    x.fillStyle=CONF[n%CONF.length];
+    if(n%3===0){x.beginPath();x.arc(0,0,9+Math.random()*8,0,6.28);x.fill()}
+    else{x.fillRect(-8,-16,16,32*(.5+Math.random()))}
+    x.restore();
+  }
+  x.textAlign="center";
+  x.fillStyle="#FFD23F";x.font="700 44px system-ui,sans-serif";
+  if(x.letterSpacing!==undefined)x.letterSpacing="8px";
+  x.fillText("MEU 2026 NO PARÁ",W/2,190);
+  if(x.letterSpacing!==undefined)x.letterSpacing="0px";
+  x.fillStyle="#FFFFFF";x.font="700 60px system-ui,sans-serif";
+  x.fillText("Foi um ano...",W/2,360);
+  const wg=x.createLinearGradient(140,0,W-140,0);
+  wg.addColorStop(0,"#FF4F8B");wg.addColorStop(0.5,"#FFD23F");wg.addColorStop(1,"#4FE3D6");
+  x.fillStyle=wg;x.font="800 220px system-ui,sans-serif";
+  x.fillText(A.palavra,W/2,570);
+  const rows=[["O que mais marcou",A.marcou],["Sabor do ano",A.sabor],["Meu cenário",A.cenario],["Deixo em 2026",A.deixo],["Quero em 2027",A.quero]];
+  const lab=["#4FE3D6","#FFD23F","#FF4F8B","#FF8A3D","#3DDC97"];
+  let y=740;
+  rows.forEach((r,idx)=>{
+    x.fillStyle=lab[idx];x.font="600 36px system-ui,sans-serif";x.fillText(r[0],W/2,y);
+    x.fillStyle="#FFFFFF";x.font="700 66px system-ui,sans-serif";x.fillText(r[1],W/2,y+68);
+    y+=148;
+  });
+  // rodapé: 2027 gigante com brilho
+  x.fillStyle="#FFFFFF";x.font="700 54px system-ui,sans-serif";
+  x.fillText("Adeus 2026, olá",W/2,1555);
+  const gg=x.createLinearGradient(180,1580,W-180,1820);
+  gg.addColorStop(0,"#FFF0A0");gg.addColorStop(0.4,"#FFD23F");gg.addColorStop(0.75,"#FF8A3D");gg.addColorStop(1,"#FF4F8B");
+  x.font="900 300px system-ui,sans-serif";
+  x.shadowColor="rgba(255,210,63,.95)";x.shadowBlur=70;
+  x.fillStyle=gg;x.fillText("2027",W/2,1810);
+  x.fillText("2027",W/2,1810);
+  x.shadowBlur=0;x.shadowColor="transparent";
+  star(x,150,1640,36,"#FFF0A0");star(x,940,1690,30,"#4FE3D6");
+  star(x,230,1830,22,"#FF4F8B");star(x,860,1600,24,"#FFD23F");
+  star(x,990,1820,20,"#B38CFF");star(x,95,1740,18,"#3DDC97");
+  x.fillStyle="#c9bdf0";x.font="400 30px system-ui,sans-serif";
+  x.fillText("feito com carinho por Conecta Negócios",W/2,1888);
+}
+function blob(){return new Promise(r=>$("cv").toBlob(r,"image/png"))}
+const txt=()=>"Fiz o meu 2026 no Pará! Faz o seu: "+location.href;
+async function share(){
+  const b=await blob(),f=new File([b],"meu-2026-no-para.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],text:txt()});return}catch(e){return}
+  }
+  download();
+}
+async function download(){
+  const b=await blob(),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download="meu-2026-no-para.png";a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function wa(){window.open("https://wa.me/?text="+encodeURIComponent(txt()),"_blank")}
+</script>
+</body>
+</html>
