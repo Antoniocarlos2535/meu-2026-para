@@ -30,9 +30,12 @@ button{font:inherit;cursor:pointer}
 .opt:active,.opt:hover{background:#2f1c6b}
 .main{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--pink),var(--org),var(--yel));color:#2a0a1f;font-weight:800;font-size:18px;margin:12px 0}
 .sec{display:block;width:100%;padding:14px;border:3px solid var(--aqua);border-radius:14px;background:transparent;color:var(--aqua);font-weight:700;font-size:16px;margin:10px 0}
-canvas#cv{width:100%;border-radius:16px;margin:12px 0;background:#140A33}
+canvas#cv,img#outImg{width:100%;height:auto;display:block;border-radius:16px;margin:12px 0;background:#140A33}
 .hide{display:none}
 small{color:#a99ccf}
+.notice{background:#2a1a5c;border:2px solid var(--yel);border-radius:14px;padding:14px;margin:12px 0;color:#fff;line-height:1.5;font-size:15px}
+.notice b{color:var(--yel)}
+.notice .main{margin:10px 0 0;font-size:16px;padding:14px}
 
 /* 2027 em destaque na tela */
 .big27{text-align:center;font-size:96px;font-weight:900;line-height:1;margin:10px 0 4px;
@@ -81,9 +84,18 @@ small{color:#a99ccf}
   <section id="result" class="hide">
     <div class="tag">SEU CARTÃO ESTÁ PRONTO 🎊</div>
     <div class="big27">2027</div>
+
+    <div id="inapp" class="notice hide">
+      📲 <b>Pra salvar ou postar o cartão:</b> toque nos <b>3 pontinhos ⋮</b> lá em cima e escolha <b>Abrir no navegador</b>. Aí os botões de baixar e compartilhar funcionam.
+      <button class="main" onclick="openExt()">Abrir no navegador</button>
+      <div style="margin-top:8px;font-size:13px;color:#d9d2f0">Dica: você também pode tentar segurar o dedo na imagem abaixo e escolher salvar.</div>
+    </div>
+
     <canvas id="cv" width="1080" height="1920"></canvas>
-    <button class="main" onclick="share()">Compartilhar</button>
-    <button class="sec" onclick="download()">Baixar imagem</button>
+    <img id="outImg" class="hide" alt="Seu cartão Meu 2026 no Pará">
+
+    <button class="main" id="btnShare" onclick="share()">Compartilhar</button>
+    <button class="sec" id="btnDown" onclick="download()">Baixar imagem</button>
     <button class="sec" onclick="wa()">Mandar no WhatsApp</button>
     <p>Marca 3 amigos pra fazerem o deles!</p>
     <button class="sec" onclick="start()">Refazer</button>
@@ -101,6 +113,7 @@ const Q=[
  {k:"quero",t:"Em 2027 eu quero",o:["Paz","Dinheiro","Viagem","Saúde"]}
 ];
 const CONF=["#FF4F8B","#FFD23F","#FF8A3D","#3DDC97","#4FE3D6","#B38CFF"];
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent||"");
 let i=0,A={},opened=false,autoT=0,timers=[];
 const $=id=>document.getElementById(id);
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t)};
@@ -214,7 +227,6 @@ function draw(){
     x.fillStyle="#FFFFFF";x.font="700 66px system-ui,sans-serif";x.fillText(r[1],W/2,y+68);
     y+=148;
   });
-  // rodapé: 2027 gigante com brilho
   x.fillStyle="#FFFFFF";x.font="700 54px system-ui,sans-serif";
   x.fillText("Adeus 2026, olá",W/2,1555);
   const gg=x.createLinearGradient(180,1580,W-180,1820);
@@ -229,6 +241,24 @@ function draw(){
   star(x,990,1820,20,"#B38CFF");star(x,95,1740,18,"#3DDC97");
   x.fillStyle="#c9bdf0";x.font="400 30px system-ui,sans-serif";
   x.fillText("feito com carinho por Conecta Negócios",W/2,1888);
+
+  // dentro do Instagram: mostra a imagem e o aviso, esconde botões que não funcionam
+  if(INAPP){
+    try{$("outImg").src=c.toDataURL("image/png")}catch(e){}
+    $("outImg").classList.remove("hide");
+    c.classList.add("hide");
+    $("inapp").classList.remove("hide");
+    $("btnShare").classList.add("hide");
+    $("btnDown").classList.add("hide");
+  }
+}
+function openExt(){
+  const u=location.host+location.pathname+location.search;
+  if(/Android/i.test(navigator.userAgent)){
+    location.href="intent://"+u+"#Intent;scheme=https;package=com.android.chrome;end";
+  }else{
+    alert('Toque nos 3 pontinhos e escolha "Abrir no navegador".');
+  }
 }
 function blob(){return new Promise(r=>$("cv").toBlob(r,"image/png"))}
 const txt=()=>"Fiz o meu 2026 no Pará! Faz o seu: "+location.href;
