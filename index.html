@@ -262,7 +262,7 @@ function openExt(){
   }
 }
 function blob(){return new Promise(r=>$("cv").toBlob(r,"image/png"))}
-const txt=()=>"Fiz o meu 2026 no Pará! Faz o seu 👉 "+location.href;
+const txt=()=>"Fiz o meu 2026 no Pará! Faz o seu 👉 "+location.origin+location.pathname;
 async function share(){
   const b=await blob(),f=new File([b],"meu-2026-no-para.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){
